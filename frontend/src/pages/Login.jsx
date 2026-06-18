@@ -3,7 +3,10 @@ import React from "react";
 function Login({ showToast }) {
   const handleGoogleLogin = () => {
     showToast("Redirecting to Google auth...", "info");
-    const apiBase = import.meta.env.VITE_API_URL || "http://localhost:5000";
+    let apiBase = import.meta.env.VITE_API_URL || "http://localhost:5000";
+    if (apiBase.endsWith("/")) {
+      apiBase = apiBase.slice(0, -1);
+    }
     setTimeout(() => {
       window.location.href = `${apiBase}/auth/google`;
     }, 500);
