@@ -19,6 +19,8 @@ connectDB();
 
 const app = express();
 
+app.enable("trust proxy");
+
 require("./config/passport")(
     passport
 );

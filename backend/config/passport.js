@@ -16,7 +16,9 @@ module.exports = function (passport) {
                     process.env.GOOGLE_CLIENT_SECRET,
 
                 callbackURL:
-                    "/auth/google/callback"
+                    "/auth/google/callback",
+
+                proxy: true
             },
 
             async (
